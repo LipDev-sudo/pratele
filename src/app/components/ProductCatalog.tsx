@@ -1,13 +1,17 @@
 import { MessageCircle, SearchX } from 'lucide-react';
 import { useState } from 'react';
-import { loja } from '../../loja';
-import { categoriasDe, filterProducts, formatPrice, generateWhatsAppLink, products } from '../data/catalog';
+import { categoriasDe, filterProducts, formatPrice, generateWhatsAppLink } from '../data/catalog';
+import { useLoja } from '../dados/LojaContext';
+import { situacaoDe } from '../dados/regras';
 import { Marcado } from './Marcado';
 
-const categories = categoriasDe(products);
 interface ProductCatalogProps { query: string; onQueryChange: (value: string) => void }
 
 export function ProductCatalog({ query, onQueryChange }: ProductCatalogProps) {
+  const { dados } = useLoja();
+  const products = dados.produtos;
+  const categories = categoriasDe(products);
+  const loja = { negocio: dados.loja.negocio, catalogo: { ...dados.catalogo, singular: 'peça encontrada', plural: 'peças encontradas' } };
   const [activeCategory, setActiveCategory] = useState('Todos');
   const filteredProducts = filterProducts(products, query, activeCategory);
   return (
@@ -32,8 +36,13 @@ export function ProductCatalog({ query, onQueryChange }: ProductCatalogProps) {
             <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {filteredProducts.map((product) => (
                 <article key={product.id} className="min-w-0">
-                  <div className="overflow-hidden rounded-2xl border border-[var(--linha)] bg-[var(--superficie)]">
-                    <img src={product.image} alt={product.name} width="960" height="960" loading="lazy" className="aspect-square w-full object-cover" />
+                  <div className="relative overflow-hidden rounded-2xl border border-[var(--linha)] bg-[var(--superficie)]">
+                    <img src={product.image} alt={product.name} width="960" height="960" loading="lazy" className={`aspect-square w-full object-cover ${situacaoDe(product) === 'esgotado' ? 'opacity-50' : ''}`} />
+                    {situacaoDe(product) !== 'disponivel' ? (
+                      <span className="absolute left-3 top-3 rounded-full border border-[var(--linha-forte)] bg-[var(--fundo)]/90 px-3 py-1 text-xs font-medium text-[var(--texto)]">
+                        {situacaoDe(product) === 'esgotado' ? 'Esgotado' : 'Sob encomenda'}
+                      </span>
+                    ) : null}
                   </div>
                   <div className="pt-5">
                     <div className="flex items-start justify-between gap-4">
@@ -48,8 +57,8 @@ export function ProductCatalog({ query, onQueryChange }: ProductCatalogProps) {
                       <div><dt className="text-xs text-[var(--texto-3)]">{loja.catalogo.rotuloAtributo}</dt><dd className="mt-1 text-[var(--texto-2)]">{product.material}</dd></div>
                       <div><dt className="text-xs text-[var(--texto-3)]">{loja.catalogo.rotuloPrazo}</dt><dd className="mt-1 text-[var(--texto-2)]">{product.leadTime}</dd></div>
                     </dl>
-                    <a href={generateWhatsAppLink(product)} target="_blank" rel="noreferrer" className="foco mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--linha-forte)] bg-[var(--elevado)] px-4 text-sm font-medium text-[var(--texto)] transition-colors hover:bg-[#262a31]">
-                      <MessageCircle aria-hidden="true" className="size-4 text-[var(--texto-2)]" strokeWidth={1.5} />Consultar esta peça
+                    <a href={generateWhatsAppLink(product, dados)} target="_blank" rel="noreferrer" className="foco mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--linha-forte)] bg-[var(--elevado)] px-4 text-sm font-medium text-[var(--texto)] transition-colors hover:bg-[#262a31]">
+                      <MessageCircle aria-hidden="true" className="size-4 text-[var(--texto-2)]" strokeWidth={1.5} />{situacaoDe(product) === 'esgotado' ? 'Avise-me quando voltar' : situacaoDe(product) === 'encomenda' ? 'Encomendar esta peça' : 'Consultar esta peça'}
                     </a>
                   </div>
                 </article>

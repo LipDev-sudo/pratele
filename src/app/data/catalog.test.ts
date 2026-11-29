@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { categoriasDe, filterProducts, generateWhatsAppLink, linkWhatsApp, products } from './catalog';
+import { dadosIniciais } from '../dados/padrao';
 
 describe('filterProducts', () => {
   it('matches names and descriptions without requiring accents', () => {
@@ -23,7 +24,7 @@ describe('categoriasDe', () => {
 
 describe('generateWhatsAppLink', () => {
   it('creates a contextual demonstrative inquiry', () => {
-    const link = generateWhatsAppLink(products[0]);
+    const link = generateWhatsAppLink(products[0], dadosIniciais);
     const url = new URL(link);
     const message = url.searchParams.get('text');
 

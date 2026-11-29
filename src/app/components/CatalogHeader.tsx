@@ -1,5 +1,6 @@
 import { MessageCircle, Search } from 'lucide-react';
 import { generalWhatsAppLink } from '../data/catalog';
+import { useLoja } from '../dados/LojaContext';
 import { BrandMark } from './BrandMark';
 
 interface CatalogHeaderProps { query: string; onQueryChange: (value: string) => void }
@@ -7,6 +8,7 @@ interface CatalogHeaderProps { query: string; onQueryChange: (value: string) => 
 const campo = 'h-10 w-full rounded-lg border border-[var(--linha-forte)] bg-[var(--superficie)] pl-10 pr-4 text-[var(--texto)] placeholder:text-[var(--texto-3)] outline-none transition-colors focus:border-[var(--texto-2)]';
 
 export function CatalogHeader({ query, onQueryChange }: CatalogHeaderProps) {
+  const { dados } = useLoja();
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--linha)] bg-[var(--fundo)]/90 backdrop-blur-md">
       <div className="mx-auto flex min-h-16 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
@@ -20,7 +22,7 @@ export function CatalogHeader({ query, onQueryChange }: CatalogHeaderProps) {
           <a href="#catalogo" className="nav-link">Peças</a>
           <a href="#como-funciona" className="nav-link">Como funciona</a>
         </nav>
-        <a href={generalWhatsAppLink} target="_blank" rel="noreferrer" className="foco ml-auto inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg bg-[var(--texto)] px-4 text-sm font-medium text-[var(--fundo)] transition-colors hover:bg-white md:ml-0">
+        <a href={generalWhatsAppLink(dados)} target="_blank" rel="noreferrer" className="foco ml-auto inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg bg-[var(--texto)] px-4 text-sm font-medium text-[var(--fundo)] transition-colors hover:bg-white md:ml-0">
           <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.5} />
           <span className="hidden sm:inline">Conversar</span>
           <span className="sr-only sm:hidden">Conversar pelo WhatsApp</span>
