@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
-import { loja } from '../../loja';
+import { useLoja } from '../dados/LojaContext';
 import { Marcado } from './Marcado';
 
 interface BrandMarkProps { compact?: boolean; marcar?: boolean }
 
 /** Logo e nome da loja. Sem logo configurada, a demonstração mostra o espaço reservado. */
 export function BrandMark({ compact = false, marcar = false }: BrandMarkProps) {
+  const loja = useLoja().dados.loja;
   const conteudo: ReactNode = (
     <span className="inline-flex min-w-0 items-center gap-3" aria-label={loja.negocio}>
       {loja.logo ? (

@@ -66,3 +66,14 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Nomes usados pelo painel (/admin), ligados às variáveis da loja. */
+@theme inline {
+  --color-background: var(--fundo);
+  --color-card: var(--superficie);
+  --color-secondary: var(--elevado);
+  --color-border: var(--linha);
+  --color-foreground: var(--texto);
+  --color-muted-foreground: var(--texto-2);
+  --color-primary: var(--cor-marca);
+}

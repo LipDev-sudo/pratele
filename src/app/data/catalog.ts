@@ -1,7 +1,10 @@
-import { loja, type Produto } from '../../loja';
+import { loja } from '../../loja';
+import { situacaoDe } from '../dados/regras';
+import type { DadosLoja, ProdutoLoja } from '../dados/tipos';
 
-export type Product = Produto;
+export type Product = ProdutoLoja;
 
+/** Produtos iniciais de src/loja.ts (o site usa os do painel, via useLoja). */
 export const products: Product[] = loja.produtos;
 
 const normalize = (value: string) => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase('pt-BR').trim();
@@ -23,10 +26,16 @@ export const formatPrice = (price: number) => `R$ ${price.toFixed(2).replace('.'
 export const linkWhatsApp = (numero: string, mensagem: string) =>
   `https://wa.me/${numero.replace(/\D/g, '')}?text=${encodeURIComponent(mensagem)}`;
 
-export const generateWhatsAppLink = (product: Product): string =>
+const fechamento = {
+  disponivel: 'Quero conversar sobre disponibilidade e acabamento.',
+  encomenda: 'Quero fazer uma encomenda.',
+  esgotado: 'Quero saber quando volta.',
+};
+
+export const generateWhatsAppLink = (product: Product, dados: DadosLoja): string =>
   linkWhatsApp(
-    loja.whatsapp,
-    [loja.mensagens.produto, '', `*${product.name}*`, `A partir de ${formatPrice(product.price)}`, '', 'Quero conversar sobre disponibilidade e acabamento.'].join('\n'),
+    dados.loja.whatsapp,
+    [dados.mensagens.produto, '', `*${product.name}*`, `A partir de ${formatPrice(product.price)}`, '', fechamento[situacaoDe(product)]].join('\n'),
   );
 
-export const generalWhatsAppLink = linkWhatsApp(loja.whatsapp, loja.mensagens.geral);
+export const generalWhatsAppLink = (dados: DadosLoja) => linkWhatsApp(dados.loja.whatsapp, dados.mensagens.geral);

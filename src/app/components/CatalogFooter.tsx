@@ -15,6 +15,7 @@ export function CatalogFooter() {
           </div>
           <nav aria-label="Links" className="flex flex-wrap gap-x-6">
             {loja.rodape.links.map((link) => <a key={link.href} className="footer-link" href={link.href} target="_blank" rel="noreferrer">{link.rotulo} <ExternalLink aria-hidden="true" className="size-3.5" strokeWidth={1.5} /></a>)}
+            {loja.demonstracao ? <a className="footer-link" href="/admin">Ver o painel da loja</a> : null}
             <a className="footer-link" href="#inicio">Voltar ao início</a>
           </nav>
         </div>
