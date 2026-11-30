@@ -56,3 +56,26 @@
 .inclinar[data-ativo] .luz { opacity: 1; }
 .inclinar img { transition: transform .7s var(--ef-ease); }
 .inclinar[data-ativo] img { transform: scale(1.05); }
+
+/* ---------- Catálogo: fotos reveladas por uma pincelada e selo girando como um torno ---------- */
+/* A máscara (pincelada com borda irregular) só existe durante a animação: se o navegador não
+   entender a máscara, a foto aparece normalmente. */
+@media (prefers-reduced-motion: no-preference) {
+  .pincelada { animation: ef-pincel 1.25s cubic-bezier(.25, .6, .3, 1) backwards; animation-delay: var(--atraso, 0ms); }
+  html.efeitos [data-revelar]:not(.visivel) .pincelada { visibility: hidden; }
+  html.efeitos [data-revelar] .pincelada { animation-play-state: paused; }
+  html.efeitos [data-revelar].visivel .pincelada { animation-play-state: running; animation-delay: calc(min(var(--i, 0), 8) * 90ms); }
+  @keyframes ef-pincel {
+    from { -webkit-mask-image: var(--pincel); mask-image: var(--pincel); -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+    to { -webkit-mask-image: var(--pincel); mask-image: var(--pincel); -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 0; mask-position: 0 0; }
+  }
+  .torno > svg { animation: ef-torno 22s linear infinite; }
+  .torno:hover > svg { animation-duration: 6s; }
+  @keyframes ef-torno { to { transform: rotate(360deg); } }
+}
+:root {
+  --pincel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035 0.5' numOctaves='3' seed='7'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='34' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3ClinearGradient id='g'%3E%3Cstop offset='0.40' stop-color='%23fff'/%3E%3Cstop offset='0.60' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Crect x='-30' y='-30' width='360' height='160' fill='url(%23g)' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+.torno { position: absolute; display: grid; place-items: center; width: 116px; height: 116px; border-radius: 50%; background: var(--fundo); border: 1px solid var(--linha-forte); box-shadow: 0 12px 32px rgb(0 0 0 / .35); }
+.torno > svg { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
+.torno > span { width: 14px; height: 14px; border-radius: 50%; background: var(--cor-marca); box-shadow: 0 0 0 6px color-mix(in srgb, var(--cor-marca) 25%, transparent); }

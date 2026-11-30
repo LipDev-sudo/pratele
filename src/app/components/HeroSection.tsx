@@ -1,3 +1,5 @@
+import { respingarNoClique } from '../efeitos/tinta';
+import { Torno } from '../efeitos/Torno';
 import { ArrowDown } from 'lucide-react';
 import { useLoja } from '../dados/LojaContext';
 import { generalWhatsAppLink } from '../data/catalog';
@@ -18,15 +20,16 @@ export function HeroSection() {
           </Marcado>
           <p style={{ '--atraso': '550ms' } as React.CSSProperties} className="surgir mt-6 max-w-[36rem] text-lg leading-[1.6] text-[var(--texto-2)]">{v.texto}</p>
           <div style={{ '--atraso': '750ms' } as React.CSSProperties} className="surgir mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#catalogo" className="primary-action brilho apertar">Ver as peças <ArrowDown aria-hidden="true" className="size-4" strokeWidth={1.5} /></a>
-            <a href={generalWhatsAppLink(dados)} target="_blank" rel="noreferrer" className="secondary-action apertar">Conversar pelo WhatsApp</a>
+            <a href="#catalogo" onClick={(e) => respingarNoClique(e, '#fff', 80)} className="primary-action brilho apertar">Ver as peças <ArrowDown aria-hidden="true" className="size-4" strokeWidth={1.5} /></a>
+            <a href={generalWhatsAppLink(dados)} target="_blank" rel="noreferrer" onClick={(e) => respingarNoClique(e, 'var(--cor-marca)', 80)} className="secondary-action apertar">Conversar pelo WhatsApp</a>
           </div>
         </div>
         <Marcado rotulo="Suas fotos aqui" posicao="dentro" className="block w-full">
-          <div className="grid grid-cols-[1.15fr_.85fr] gap-3 sm:gap-4" aria-label={`Seleção do catálogo de ${dados.loja.negocio}`}>
-            <img src={principal.src} alt={principal.alt} style={{ '--atraso': '150ms' } as React.CSSProperties} className="foto-abrir aspect-[4/5] w-full rounded-2xl object-cover" width="960" height="960" />
+          <div className="relative grid grid-cols-[1.15fr_.85fr] gap-3 sm:gap-4" aria-label={`Seleção do catálogo de ${dados.loja.negocio}`}>
+            <img src={principal.src} alt={principal.alt} style={{ '--atraso': '150ms' } as React.CSSProperties} className="pincelada aspect-[4/5] w-full rounded-2xl object-cover" width="960" height="960" />
+            <Torno texto={`${v.destaque.titulo} · ${dados.loja.negocio} · ${v.destaque.titulo} · ${dados.loja.negocio} · `} className="-left-6 top-8 hidden sm:grid" />
             <div className="grid content-end gap-3 sm:gap-4">
-              <img src={secundaria.src} alt={secundaria.alt} style={{ '--atraso': '350ms' } as React.CSSProperties} className="foto-abrir aspect-square w-full rounded-2xl object-cover" width="960" height="960" />
+              <img src={secundaria.src} alt={secundaria.alt} style={{ '--atraso': '350ms' } as React.CSSProperties} className="pincelada aspect-square w-full rounded-2xl object-cover" width="960" height="960" />
               <div style={{ '--atraso': '900ms' } as React.CSSProperties} className="surgir rounded-2xl border border-[var(--linha)] bg-[var(--superficie)] p-5">
                 <p className="flex items-center gap-2 text-sm text-[var(--texto-2)]"><span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--cor-marca)]" />{v.destaque.titulo}</p>
                 <p className="mt-2 text-lg font-medium leading-snug text-[var(--texto)]">{v.destaque.texto}</p>
