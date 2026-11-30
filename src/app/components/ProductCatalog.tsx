@@ -1,5 +1,3 @@
-import { respingarNoClique } from '../efeitos/tinta';
-import { atraso, inclinar } from '../efeitos/efeitos';
 import { MessageCircle, SearchX } from 'lucide-react';
 import { useState } from 'react';
 import { categoriasDe, filterProducts, formatPrice, generateWhatsAppLink } from '../data/catalog';
@@ -36,11 +34,10 @@ export function ProductCatalog({ query, onQueryChange }: ProductCatalogProps) {
         {filteredProducts.length > 0 ? (
           <Marcado rotulo="Seus produtos e preços aqui" className="block">
             <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredProducts.map((product, indice) => (
-                <article key={product.id} className="min-w-0" data-revelar style={atraso(indice % 3)}>
-                  <div {...inclinar} className="inclinar relative overflow-hidden rounded-2xl border border-[var(--linha)] bg-[var(--superficie)]">
-                    <span aria-hidden="true" className="luz" />
-                    <img src={product.image} alt={product.name} width="960" height="960" loading="lazy" className={`pincelada aspect-square w-full object-cover ${situacaoDe(product) === 'esgotado' ? 'opacity-50' : ''}`} />
+              {filteredProducts.map((product) => (
+                <article key={product.id} className="min-w-0">
+                  <div className="relative overflow-hidden rounded-2xl border border-[var(--linha)] bg-[var(--superficie)]">
+                    <img src={product.image} alt={product.name} width="960" height="960" loading="lazy" className={`aspect-square w-full object-cover ${situacaoDe(product) === 'esgotado' ? 'opacity-50' : ''}`} />
                     {situacaoDe(product) !== 'disponivel' ? (
                       <span className="absolute left-3 top-3 rounded-full border border-[var(--linha-forte)] bg-[var(--fundo)]/90 px-3 py-1 text-xs font-medium text-[var(--texto)]">
                         {situacaoDe(product) === 'esgotado' ? 'Esgotado' : 'Sob encomenda'}
@@ -60,7 +57,7 @@ export function ProductCatalog({ query, onQueryChange }: ProductCatalogProps) {
                       <div><dt className="text-xs text-[var(--texto-3)]">{loja.catalogo.rotuloAtributo}</dt><dd className="mt-1 text-[var(--texto-2)]">{product.material}</dd></div>
                       <div><dt className="text-xs text-[var(--texto-3)]">{loja.catalogo.rotuloPrazo}</dt><dd className="mt-1 text-[var(--texto-2)]">{product.leadTime}</dd></div>
                     </dl>
-                    <a href={generateWhatsAppLink(product, dados)} target="_blank" rel="noreferrer" onClick={(e) => respingarNoClique(e, 'var(--cor-marca)', 85)} className="apertar foco mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--linha-forte)] bg-[var(--elevado)] px-4 text-sm font-medium text-[var(--texto)] transition-colors hover:bg-[#262a31]">
+                    <a href={generateWhatsAppLink(product, dados)} target="_blank" rel="noreferrer" className="apertar foco mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--linha-forte)] bg-[var(--elevado)] px-4 text-sm font-medium text-[var(--texto)] transition-colors hover:bg-[#262a31]">
                       <MessageCircle aria-hidden="true" className="size-4 text-[var(--texto-2)]" strokeWidth={1.5} />{situacaoDe(product) === 'esgotado' ? 'Avise-me quando voltar' : situacaoDe(product) === 'encomenda' ? 'Encomendar esta peça' : 'Consultar esta peça'}
                     </a>
                   </div>
