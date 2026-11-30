@@ -8,8 +8,10 @@ import { HeroSection } from './components/HeroSection';
 import { MarcadoresContext } from './components/Marcado';
 import { ProductCatalog } from './components/ProductCatalog';
 import { WhatsAppFloating } from './components/WhatsAppFloating';
+import { useRevelarAoRolar } from './efeitos/efeitos';
 
 export default function App() {
+  useRevelarAoRolar();
   const [query, setQuery] = useState('');
   const [marcadores, setMarcadores] = useState(loja.demonstracao);
   return (

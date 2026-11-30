@@ -48,6 +48,8 @@ test('empty-state action restores the full catalog', async ({ page }) => {
 });
 
 test('has no serious or critical automated accessibility violations', async ({ page }) => {
+  // O axe não mede contraste no meio de uma animação: avalia as cores finais, sem movimento.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const results = await new AxeBuilder({ page }).analyze();
   const blockingViolations = results.violations.filter(({ impact }) => impact === 'serious' || impact === 'critical');
