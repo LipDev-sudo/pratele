@@ -45,7 +45,7 @@ export default function App() {
             type="button"
             onClick={() => setMarcadores((v) => !v)}
             aria-pressed={marcadores}
-            className="foco fixed bottom-4 left-4 z-40 inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--linha-forte)] bg-[var(--elevado)] px-4 text-sm font-medium text-[var(--texto)] shadow-[0_8px_24px_rgba(0,0,0,.35)] transition-colors hover:bg-[#262a31] sm:bottom-6 sm:left-6"
+            className="foco fixed bottom-28 right-4 z-40 inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--linha-forte)] bg-[var(--elevado)]/85 px-4 text-[13px] font-medium text-[var(--texto-2)] backdrop-blur-md transition-colors hover:bg-[#262a31] hover:text-[var(--texto)] sm:bottom-32 sm:right-6"
           >
             {marcadores ? <EyeOff aria-hidden="true" className="size-4" strokeWidth={1.5} /> : <Eye aria-hidden="true" className="size-4" strokeWidth={1.5} />}
             <span className="hidden sm:inline">{marcadores ? 'Ocultar marcações' : 'Ver onde entra sua marca'}</span>
