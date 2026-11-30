@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pratele.vercel.app/sitemap.xml
+Sitemap: https://catalogo-achse.pages.dev/sitemap.xml

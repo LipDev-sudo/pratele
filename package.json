@@ -37,7 +37,7 @@
   "description": "Catálogo on-line com pedido pelo WhatsApp, com a marca da loja (demonstração Achse).",
   "author": "Hamilton Felipe Soares da Silva",
   "license": "MIT",
-  "homepage": "https://pratele.vercel.app/",
+  "homepage": "https://catalogo-achse.pages.dev/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/LipDev-sudo/pratele.git"

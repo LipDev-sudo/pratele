@@ -8,7 +8,18 @@
           "value": "catalogo-para-seus-produtos.vercel.app"
         }
       ],
-      "destination": "https://pratele.vercel.app/:path*",
+      "destination": "https://catalogo-achse.pages.dev/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "pratele.vercel.app"
+        }
+      ],
+      "destination": "https://catalogo-achse.pages.dev/:path*",
       "permanent": true
     }
   ],
