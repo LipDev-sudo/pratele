@@ -1,3 +1,5 @@
+import { useLoja } from './dados/LojaContext';
+import { Abertura } from './efeitos/Abertura';
 import { Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
 import { loja } from '../loja';
@@ -12,11 +14,13 @@ import { useRevelarAoRolar } from './efeitos/efeitos';
 
 export default function App() {
   useRevelarAoRolar();
+  const { dados } = useLoja();
   const [query, setQuery] = useState('');
   const [marcadores, setMarcadores] = useState(loja.demonstracao);
   return (
     <MarcadoresContext.Provider value={marcadores}>
       <div className="min-h-screen bg-[var(--fundo)] text-[var(--texto)]">
+        <Abertura nome={dados.loja.negocio} chamada={dados.vitrine.chamada} logo={dados.loja.logo} />
         <a className="skip-link" href="#catalogo">Ir para o catálogo</a>
         <CatalogHeader query={query} onQueryChange={setQuery} />
         <main>

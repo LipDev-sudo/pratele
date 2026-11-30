@@ -1,0 +1,32 @@
+/* Aberturas: tela cheia por cima de tudo, somem sozinhas (~5 s) ou com um clique/tecla. */
+.abertura { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--fundo, #0b0c0e); color: var(--texto, #f2f3f5); cursor: pointer; }
+.abertura-centro { display: grid; justify-items: center; text-align: center; padding: 24px; }
+.abertura-chamada { margin-top: 12px; font-size: 14px; color: var(--texto-2, #a1a6b0); opacity: 0; animation: ab-subir .8s cubic-bezier(.22, 1, .36, 1) 2s forwards; }
+.abertura-nome { margin-top: 6px; font-size: clamp(32px, 6vw, 60px); font-weight: 500; letter-spacing: -.03em; line-height: 1.05; }
+.abertura-nome > span { display: inline-block; opacity: 0; transform: translateY(.5em); filter: blur(8px); animation: ab-letra .8s cubic-bezier(.22, 1, .36, 1) forwards; }
+.abertura-logo { margin-top: 12px; max-height: 44px; max-width: 160px; object-fit: contain; opacity: 0; animation: ab-subir .8s cubic-bezier(.22, 1, .36, 1) 1.8s forwards; }
+@keyframes ab-letra { to { opacity: 1; transform: none; filter: none; } }
+@keyframes ab-subir { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Torno e vaso */
+.torno-desenho { width: min(280px, 62vw); height: auto; overflow: visible; }
+.torno-desenho .mesa { fill: var(--superficie, #15171b); stroke: var(--linha-forte, #2c3038); stroke-width: 1.5; opacity: 0; animation: ab-subir .6s ease-out .1s forwards; }
+.torno-desenho .mesa-giro { fill: none; stroke: var(--texto-3, #6b7079); stroke-width: 1.5; stroke-dasharray: 6 8; animation: ab-giro 1.2s linear infinite; opacity: .8; }
+.torno-desenho .subida { transform: translateY(92px); animation: ab-moldar 1.6s cubic-bezier(.45, 0, .2, 1) .5s forwards; }
+.torno-desenho .barro { fill: #b98a63; }
+.torno-desenho .esmalte { fill: var(--cor-marca, #a3132a); }
+.torno-desenho .esmalte-nivel { transform: translateY(-92px); animation: ab-esmaltar 1s cubic-bezier(.45, 0, .2, 1) 2.1s forwards; }
+.torno-desenho .riscos { fill: none; stroke: rgb(0 0 0 / .18); stroke-width: 1.2; animation: ab-riscos .45s linear infinite; }
+.torno-desenho .contorno { fill: none; stroke: var(--texto, #f2f3f5); stroke-width: 1.6; stroke-dasharray: 360; stroke-dashoffset: 360; animation: ab-tracar 1.8s cubic-bezier(.65, 0, .35, 1) .6s forwards; }
+@keyframes ab-giro { to { stroke-dashoffset: -28; } }
+@keyframes ab-moldar { to { transform: none; } }
+@keyframes ab-esmaltar { to { transform: translateY(-18px); } }
+@keyframes ab-riscos { to { transform: translateX(6px); } }
+@keyframes ab-tracar { to { stroke-dashoffset: 0; } }
+
+/* Saída: uma pincelada varre a tela e revela o catálogo. */
+.abertura-torno.saindo { pointer-events: none; animation: ab-pincel .9s cubic-bezier(.6, .05, .3, 1) forwards; }
+@keyframes ab-pincel {
+  from { -webkit-mask-image: var(--pincel); mask-image: var(--pincel); -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 0; mask-position: 0 0; }
+  to { -webkit-mask-image: var(--pincel); mask-image: var(--pincel); -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 100% 0; mask-position: 100% 0; opacity: 0; }
+}
