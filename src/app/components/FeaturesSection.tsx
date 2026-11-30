@@ -18,10 +18,12 @@ export function FeaturesSection() {
           {steps.map((step, index) => (
             <li key={step.title} className="bg-[var(--fundo-2)] p-6 sm:p-8">
               <div className="flex items-center justify-between">
-                <step.icon aria-hidden="true" className="size-[18px] text-[var(--texto-2)]" strokeWidth={1.5} />
-                <span className="preco text-xs text-[var(--texto-3)]">{String(index + 1).padStart(2, '0')}</span>
+                <span className="flex size-11 items-center justify-center rounded-xl border border-[var(--linha-forte)] bg-[var(--elevado)]">
+                  <step.icon aria-hidden="true" className="size-5 text-[var(--texto)]" strokeWidth={1.5} />
+                </span>
+                <span className="preco text-sm text-[var(--texto-3)]">{String(index + 1).padStart(2, '0')}</span>
               </div>
-              <h3 className="mt-8 text-lg font-medium">{step.title}</h3>
+              <h3 className="mt-6 text-lg font-medium">{step.title}</h3>
               <p className="mt-2 text-sm leading-6 text-[var(--texto-2)]">{step.description}</p>
             </li>
           ))}
