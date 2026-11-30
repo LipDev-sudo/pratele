@@ -50,7 +50,7 @@ export const loja: ConfigLoja = {
   whatsapp: '',
   cor: '#A3132A',
   selo: true,
-  url: 'https://pratele.vercel.app/',
+  url: 'https://catalogo-achse.pages.dev/',
   seo: {
     titulo: 'Sua Loja | Catálogo com pedido pelo WhatsApp',
     descricao: 'Demonstração Achse de catálogo on-line: o cliente escolhe o produto e conversa com a loja pelo WhatsApp, com a peça já na mensagem.',
