@@ -1,3 +1,4 @@
+import { atraso, inclinar } from '../efeitos/efeitos';
 import { MessageCircle, SearchX } from 'lucide-react';
 import { useState } from 'react';
 import { categoriasDe, filterProducts, formatPrice, generateWhatsAppLink } from '../data/catalog';
@@ -34,9 +35,10 @@ export function ProductCatalog({ query, onQueryChange }: ProductCatalogProps) {
         {filteredProducts.length > 0 ? (
           <Marcado rotulo="Seus produtos e preços aqui" className="block">
             <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredProducts.map((product) => (
-                <article key={product.id} className="min-w-0">
-                  <div className="relative overflow-hidden rounded-2xl border border-[var(--linha)] bg-[var(--superficie)]">
+              {filteredProducts.map((product, indice) => (
+                <article key={product.id} className="min-w-0" data-revelar style={atraso(indice % 3)}>
+                  <div {...inclinar} className="inclinar relative overflow-hidden rounded-2xl border border-[var(--linha)] bg-[var(--superficie)]">
+                    <span aria-hidden="true" className="luz" />
                     <img src={product.image} alt={product.name} width="960" height="960" loading="lazy" className={`aspect-square w-full object-cover ${situacaoDe(product) === 'esgotado' ? 'opacity-50' : ''}`} />
                     {situacaoDe(product) !== 'disponivel' ? (
                       <span className="absolute left-3 top-3 rounded-full border border-[var(--linha-forte)] bg-[var(--fundo)]/90 px-3 py-1 text-xs font-medium text-[var(--texto)]">
