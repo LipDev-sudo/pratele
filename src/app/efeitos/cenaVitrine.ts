@@ -6,7 +6,7 @@ import { acelerar, desacelerar, entre, montarBase, suave } from './montagem';
  * com anel na cor da loja, desaceleram até parar com uma peça de frente e a câmera mergulha nela.
  */
 export default function cenaVitrine(canvas: HTMLCanvasElement, opcoes: { cor: string; fotos: string[] }, progresso: (p: number) => void) {
-  const base = montarBase(canvas, '#0a0b0d', { progresso, brilho: { forca: 0.65, limiar: 1, raio: 0.35 } });
+  const base = montarBase(canvas, '#0a0b0d', { progresso });
   const { cena, camera } = base;
   cena.fog = new THREE.Fog('#0a0b0d', 9, 26);
 
@@ -40,7 +40,7 @@ export default function cenaVitrine(canvas: HTMLCanvasElement, opcoes: { cor: st
   // Pedestal escuro com um anel de luz na cor da loja e um brilho no chão.
   const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(raio + 0.6, raio + 0.9, 0.3, 96), new THREE.MeshStandardMaterial({ color: '#15171b', roughness: 0.35, metalness: 0.5 }));
   pedestal.position.y = -1.05;
-  const luzAnel = new THREE.Mesh(new THREE.TorusGeometry(raio + 0.62, 0.025, 8, 160), new THREE.MeshBasicMaterial({ color: new THREE.Color(opcoes.cor).multiplyScalar(12), toneMapped: false }) /* neon: só o anel passa do limiar (fotos chegam no máximo a 1) */);
+  const luzAnel = new THREE.Mesh(new THREE.TorusGeometry(raio + 0.62, 0.025, 8, 160), new THREE.MeshBasicMaterial({ color: opcoes.cor }) /* anel na cor da loja, sem brilho */);
   luzAnel.rotation.x = Math.PI / 2;
   luzAnel.position.y = -0.9;
   const tela = document.createElement('canvas');
