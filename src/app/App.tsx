@@ -34,18 +34,24 @@ export default function App() {
           <ProductCatalog query={query} onQueryChange={setQuery} />
           <FeaturesSection />
         </main>
-        <CatalogFooter />
+        <CatalogFooter
+          extra={loja.demonstracao ? (
+            // No celular o botão de marcações fica no rodapé, para não cobrir fotos e botões.
+            <button type="button" onClick={() => setMarcadores((v) => !v)} aria-pressed={marcadores} className="footer-link sm:hidden">
+              {marcadores ? 'Ocultar marcações' : 'Ver onde entra sua marca'}
+            </button>
+          ) : null}
+        />
         <WhatsAppFloating />
         {loja.demonstracao ? (
           <button
             type="button"
             onClick={() => setMarcadores((v) => !v)}
             aria-pressed={marcadores}
-            className="foco fixed bottom-28 right-4 z-40 inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--linha-forte)] bg-[var(--elevado)]/85 px-4 text-[13px] font-medium text-[var(--texto-2)] backdrop-blur-md transition-colors hover:bg-[#262a31] hover:text-[var(--texto)] sm:bottom-32 sm:right-6"
+            className="foco fixed bottom-28 right-4 z-40 hidden min-h-11 items-center gap-2 rounded-full border border-[var(--linha-forte)] bg-[var(--elevado)]/85 px-4 text-[13px] font-medium text-[var(--texto-2)] backdrop-blur-md transition-colors hover:bg-[#262a31] hover:text-[var(--texto)] sm:bottom-32 sm:right-6 sm:inline-flex"
           >
             {marcadores ? <EyeOff aria-hidden="true" className="size-4" strokeWidth={1.5} /> : <Eye aria-hidden="true" className="size-4" strokeWidth={1.5} />}
-            <span className="hidden sm:inline">{marcadores ? 'Ocultar marcações' : 'Ver onde entra sua marca'}</span>
-            <span className="sm:hidden">Marcações</span>
+            {marcadores ? 'Ocultar marcações' : 'Ver onde entra sua marca'}
           </button>
         ) : null}
       </div>

@@ -21,3 +21,55 @@
     @keyframes ef-peca { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
   }
 }
+
+/* Indicador do item ativo (filtros e abas do painel): desliza de um para o outro. */
+.indicador { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; }
+.indicador.indicador-pronto { transition: transform .38s var(--ef-ease), width .38s var(--ef-ease), height .38s var(--ef-ease), opacity .2s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cabeçalho: ganha sombra quando a página rola. */
+  @supports (animation-timeline: scroll()) {
+    .cabecalho-rola { animation: ef-cabecalho linear both; animation-timeline: scroll(); animation-range: 0 80px; }
+    @keyframes ef-cabecalho { to { box-shadow: 0 10px 30px -12px rgb(0 0 0 / .7); } }
+  }
+  /* Troca de categoria: as peças da categoria nova entram em sequência curta. */
+  .lista-troca > * { animation: ef-surgir .45s var(--ef-ease) backwards; }
+  .lista-troca > :nth-child(2) { animation-delay: 50ms; }
+  .lista-troca > :nth-child(3) { animation-delay: 100ms; }
+  .lista-troca > :nth-child(n+4) { animation-delay: 150ms; }
+  /* Foto de peça: aparece suave quando termina de carregar (sem "estalo"). */
+  .peca-foto { transition: opacity .5s var(--ef-ease), transform .7s var(--ef-ease); }
+  .peca-foto[data-carregando] { opacity: 0; }
+  /* Botão do WhatsApp: entra com um pulo e, uma vez, uma onda em volta chama o olho. */
+  .whats-flutua { animation: ef-pop .5s cubic-bezier(.3, 1.6, .5, 1) .6s backwards; }
+  .whats-flutua::after { content: ''; position: absolute; inset: 0; border-radius: 9999px; box-shadow: 0 0 0 0 rgb(31 129 79 / .55); animation: ef-onda 1.6s ease-out 1.4s 2; pointer-events: none; }
+  @keyframes ef-pop { from { transform: scale(0); } }
+  @keyframes ef-onda { to { box-shadow: 0 0 0 18px rgb(31 129 79 / 0); } }
+  /* Painel: o conteúdo da aba nova entra de leve; a folha de edição sobe de baixo. */
+  .aba-entra { animation: ef-surgir .35s var(--ef-ease); }
+  .folha[open] { animation: ef-folha .38s var(--ef-ease); }
+  .folha[open]::backdrop { animation: ef-fundo .3s ease-out; }
+  @keyframes ef-folha { from { transform: translateY(40px); opacity: 0; } }
+  @keyframes ef-fundo { from { opacity: 0; } }
+  .aviso-sobe { animation: ef-sobe .35s var(--ef-ease); }
+  @keyframes ef-sobe { from { transform: translateY(100%); } }
+  .aviso-flutua { animation: ef-aviso .4s var(--ef-ease); }
+  @keyframes ef-aviso { from { opacity: 0; transform: translateY(16px); } }
+}
+
+/* Filtros: o fundo da escolhida vem do indicador que desliza; o botão ativo fica transparente. */
+.filtros .filter-pill-active, .filtros .filter-pill-active:hover { background: transparent; border-color: transparent; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Vitrine do topo: as fotos chegam em sequência, de leve. */
+  .hero-foto { animation: ef-hero .9s var(--ef-ease) .15s backwards; }
+  .hero-foto-2 { animation-delay: .3s; }
+  .hero-foto-3 { animation-delay: .45s; }
+  @keyframes ef-hero { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+  html.abrindo .hero-foto { animation-play-state: paused; }
+}
+
+/* Âncoras do menu: rolagem suave e o título não fica escondido sob o cabeçalho fixo. */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+section[id] { scroll-margin-top: 80px; }

@@ -1,5 +1,5 @@
-import { Copy, ImagePlus, Pencil, Plus, Trash2, X } from "lucide-react";
-import { useRef, useState, type ReactNode } from "react";
+import { ChevronRight, Copy, ImagePlus, Plus, Trash2, X } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SITUACOES, novoId, situacaoDe } from "../dados/regras";
 import { escurecer } from "../dados/padrao";
 import type { DadosLoja, ProdutoLoja, Situacao } from "../dados/tipos";
@@ -81,12 +81,42 @@ const produtoNovo = (d: DadosLoja): ProdutoLoja => ({
   leadTime: "",
 });
 
-function EditorProduto({ produto, dados, aoSalvar, aoFechar, aoExcluir, imagem }: {
+/**
+ * Folha de edição: sobe de baixo no celular e abre no centro no computador, por cima da lista.
+ * Esc, o X ou tocar fora fecham sem salvar.
+ */
+function Folha({ titulo, aoFechar, children, rodape }: { titulo: string; aoFechar: () => void; children: ReactNode; rodape: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (d && !d.open) d.showModal();
+    return () => d?.close();
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      aria-label={titulo}
+      onCancel={(e) => { e.preventDefault(); aoFechar(); }}
+      onClick={(e) => e.target === ref.current && aoFechar()}
+      className="folha fixed inset-x-0 bottom-0 top-auto m-0 flex max-h-[92dvh] w-full max-w-none flex-col overflow-hidden rounded-t-2xl border border-border bg-card p-0 text-foreground backdrop:bg-black/60 sm:inset-0 sm:m-auto sm:max-h-[88vh] sm:max-w-2xl sm:rounded-2xl"
+    >
+      <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
+        <h3 className="truncate text-base">{titulo}</h3>
+        <button type="button" onClick={aoFechar} className={botao} aria-label="Fechar sem salvar"><X className="h-4 w-4" aria-hidden="true" /></button>
+      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">{rodape}</div>
+    </dialog>
+  );
+}
+
+function EditorProduto({ produto, dados, aoSalvar, aoFechar, aoExcluir, aoDuplicar, imagem }: {
   produto: ProdutoLoja;
   dados: DadosLoja;
   aoSalvar: (p: ProdutoLoja) => void;
   aoFechar: () => void;
   aoExcluir: () => void;
+  aoDuplicar?: () => void;
   imagem: (f: File) => Promise<string>;
 }) {
   const [p, setP] = useState(produto);
@@ -101,12 +131,26 @@ function EditorProduto({ produto, dados, aoSalvar, aoFechar, aoExcluir, imagem }
   };
 
   return (
-    <div className="rounded-2xl border border-foreground/30 bg-card p-5">
-      <div className="flex items-center justify-between">
-        <h3 className="text-base">{produto.name ? `Editar ${produto.name}` : "Novo produto"}</h3>
-        <button type="button" onClick={aoFechar} className={botao} aria-label="Fechar sem salvar o produto"><X className="h-4 w-4" aria-hidden="true" /></button>
-      </div>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+    <Folha
+      titulo={produto.name ? `Editar ${produto.name}` : "Novo produto"}
+      aoFechar={aoFechar}
+      rodape={
+        <>
+          <div className="flex gap-2">
+            {produto.name && (
+              <button type="button" aria-label="Excluir produto" className={`${botao} text-[#f08a8d]`} onClick={() => window.confirm(`Excluir “${produto.name}” do catálogo?`) && aoExcluir()}>
+                <Trash2 className="h-4 w-4" aria-hidden="true" /><span className="hidden sm:inline">Excluir</span>
+              </button>
+            )}
+            {aoDuplicar && (
+              <button type="button" aria-label="Duplicar produto" className={botao} onClick={aoDuplicar}><Copy className="h-4 w-4" aria-hidden="true" /><span className="hidden sm:inline">Duplicar</span></button>
+            )}
+          </div>
+          <button type="button" onClick={concluir} className="min-h-11 rounded-xl bg-primary px-5 text-sm font-medium text-white hover:bg-[var(--cor-marca-hover)]">Salvar produto</button>
+        </>
+      }
+    >
+      <div className="grid gap-4 sm:grid-cols-2">
         <label className="text-sm font-medium">Nome<input className={campo} value={p.name} maxLength={80} onChange={(e) => setP({ ...p, name: e.target.value })} /></label>
         <label className="text-sm font-medium">Preço inicial (R$)<input className={campo} inputMode="decimal" placeholder="0,00" value={preco} onChange={(e) => setPreco(e.target.value)} /></label>
         <label className="text-sm font-medium sm:col-span-2">Descrição<textarea className={`${campo} min-h-20 py-2`} value={p.description} maxLength={400} onChange={(e) => setP({ ...p, description: e.target.value })} /></label>
@@ -124,13 +168,16 @@ function EditorProduto({ produto, dados, aoSalvar, aoFechar, aoExcluir, imagem }
         <CampoFoto rotulo="Foto" valor={p.image} aoMudar={(image) => setP({ ...p, image })} imagem={imagem} />
       </div>
       {erro && <p role="alert" className="mt-4 text-sm text-[#f08a8d]">{erro}</p>}
-      <div className="mt-5 flex flex-wrap justify-between gap-2">
-        <button type="button" className={`${botao} text-[#f08a8d]`} onClick={aoExcluir}><Trash2 className="h-4 w-4" aria-hidden="true" />Excluir produto</button>
-        <button type="button" onClick={concluir} className="min-h-11 rounded-xl bg-primary px-5 text-sm font-medium text-white hover:bg-[var(--cor-marca-hover)]">Concluir</button>
-      </div>
-    </div>
+    </Folha>
   );
 }
+
+// Cor da situação no seletor da lista: dá para bater o olho e ver o que está esgotado.
+const COR_SITUACAO: Record<Situacao, string> = {
+  disponivel: "text-[#4cc38a]",
+  encomenda: "text-[#e0a458]",
+  esgotado: "text-muted-foreground",
+};
 
 export function AbaProdutos({ rascunho, salvos, mudar, aplicarAgora, imagem }: {
   rascunho: DadosLoja;
@@ -158,35 +205,42 @@ export function AbaProdutos({ rascunho, salvos, mudar, aplicarAgora, imagem }: {
     if (salvos.produtos.some((x) => x.id === id)) aplicarAgora(aplicar);
     else mudar(aplicar);
   };
+  const duplicarProduto = (p: ProdutoLoja) => {
+    const copia = { ...p, id: novoId(p.name, rascunho.produtos.map((x) => x.id)), name: `${p.name} (cópia)` };
+    mudar((d) => ({ ...d, produtos: [...d.produtos, copia] }));
+    setEditando(copia);
+  };
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       {editando && (
         <EditorProduto key={editando.id} produto={editando} dados={rascunho} imagem={imagem}
           aoSalvar={salvarProduto} aoFechar={() => setEditando(null)}
-          aoExcluir={() => { mudar((d) => ({ ...d, produtos: d.produtos.filter((x) => x.id !== editando.id) })); setEditando(null); }} />
+          aoExcluir={() => { mudar((d) => ({ ...d, produtos: d.produtos.filter((x) => x.id !== editando.id) })); setEditando(null); }}
+          aoDuplicar={rascunho.produtos.some((x) => x.id === editando.id) ? () => duplicarProduto(editando) : undefined} />
       )}
-      <Cartao titulo="Produtos" descricao="A situação (disponível, sob encomenda, esgotado) vale na hora. O resto entra no site quando você clica em Salvar.">
-        <div className="flex flex-wrap items-center gap-3">
-          <input type="search" placeholder="Buscar produto" aria-label="Buscar produto" value={busca} onChange={(e) => setBusca(e.target.value)} className={`${campo} mt-0 max-w-xs`} />
-          <button type="button" className={botao} onClick={() => setEditando(produtoNovo(rascunho))}><Plus className="h-4 w-4" aria-hidden="true" />Novo produto</button>
+      <Cartao titulo="Produtos" descricao="Toque num produto para mudar nome, preço ou foto; isso entra no site quando você toca em Publicar. A situação ao lado (disponível, sob encomenda, esgotado) muda na hora.">
+        <div className="flex items-center gap-3">
+          <input type="search" placeholder="Buscar produto" aria-label="Buscar produto" value={busca} onChange={(e) => setBusca(e.target.value)} className={`${campo} mt-0 min-w-0 flex-1 sm:max-w-xs`} />
+          <button type="button" className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-medium text-white hover:bg-[var(--cor-marca-hover)]" onClick={() => setEditando(produtoNovo(rascunho))}><Plus className="h-4 w-4" aria-hidden="true" />Novo</button>
         </div>
         <ul className="mt-4 divide-y divide-border">
           {produtos.map((p) => (
-            <li key={p.id} className="flex flex-wrap items-center gap-3 py-3">
-              {p.image ? <img src={p.image} alt="" className="h-14 w-14 rounded-lg object-cover" /> : <span className="h-14 w-14 rounded-lg bg-secondary" />}
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium">{p.name}</p>
-                <p className="text-xs text-muted-foreground">{p.category} · {reais(p.price)}</p>
-              </div>
-              <select aria-label={`Situação de ${p.name}`} value={situacaoDe(p)} onChange={(e) => mudarSituacao(p.id, e.target.value as Situacao)} className={`${campo} mt-0 w-40`}>
+            <li key={p.id} className="flex items-center gap-2 py-2">
+              {/* A linha inteira abre a edição: alvo grande, fácil no celular. */}
+              <button type="button" onClick={() => setEditando(p)} aria-label={`Editar ${p.name}`}
+                className="-ml-2 flex min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors hover:bg-secondary">
+                {p.image ? <img src={p.image} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover" /> : <span className="h-12 w-12 shrink-0 rounded-lg bg-secondary" />}
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-medium">{p.name}</span>
+                  <span className="block truncate text-xs text-muted-foreground">{p.category} · {reais(p.price)}</span>
+                </span>
+                <ChevronRight className="hidden h-4 w-4 shrink-0 text-muted-foreground sm:block" aria-hidden="true" />
+              </button>
+              <select aria-label={`Situação de ${p.name}`} value={situacaoDe(p)} onChange={(e) => mudarSituacao(p.id, e.target.value as Situacao)}
+                className={`min-h-11 w-[8.5rem] shrink-0 rounded-xl border border-border bg-background px-2 text-xs font-medium outline-none focus:border-foreground/40 ${COR_SITUACAO[situacaoDe(p)]}`}>
                 {SITUACOES.map((s) => <option key={s.id} value={s.id}>{s.rotulo}</option>)}
               </select>
-              <button type="button" className={botao} onClick={() => setEditando(p)} aria-label={`Editar ${p.name}`}><Pencil className="h-4 w-4" aria-hidden="true" /></button>
-              <button type="button" className={botao} aria-label={`Duplicar ${p.name}`}
-                onClick={() => mudar((d) => ({ ...d, produtos: [...d.produtos, { ...p, id: novoId(p.name, d.produtos.map((x) => x.id)), name: `${p.name} (cópia)` }] }))}>
-                <Copy className="h-4 w-4" aria-hidden="true" />
-              </button>
             </li>
           ))}
         </ul>
@@ -204,9 +258,9 @@ export function AbaVitrine({ rascunho, mudar, imagem }: { rascunho: DadosLoja; m
     mudarV({ imagens: v.imagens.map((img, k) => (k === n ? { ...img, ...campos } : img)) as DadosLoja["vitrine"]["imagens"] });
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       <Cartao titulo="Capa do catálogo" descricao="O primeiro bloco que o cliente vê ao abrir o site.">
-        <div className="grid gap-4">
+        <div className="grid grid-cols-1 gap-4">
           <label className="text-sm font-medium">Chamada<input className={campo} value={v.chamada} maxLength={100} onChange={(e) => mudarV({ chamada: e.target.value })} /></label>
           <label className="text-sm font-medium">Título<input className={campo} value={v.titulo} maxLength={120} onChange={(e) => mudarV({ titulo: e.target.value })} /></label>
           <label className="text-sm font-medium">Texto<textarea className={`${campo} min-h-20 py-2`} value={v.texto} maxLength={400} onChange={(e) => mudarV({ texto: e.target.value })} /></label>
@@ -239,7 +293,7 @@ export function AbaMensagens({ rascunho, mudar }: { rascunho: DadosLoja; mudar: 
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <Cartao titulo="Mensagens que o cliente envia" descricao="O texto já vem escrito quando o cliente abre o WhatsApp da loja.">
-        <div className="grid gap-4">
+        <div className="grid grid-cols-1 gap-4">
           <label className="text-sm font-medium">Botão geral do WhatsApp<textarea className={`${campo} min-h-20 py-2`} value={m.geral} maxLength={500} onChange={(e) => mudarM({ geral: e.target.value })} /></label>
           <label className="text-sm font-medium">Ao consultar um produto<textarea className={`${campo} min-h-20 py-2`} value={m.produto} maxLength={500} onChange={(e) => mudarM({ produto: e.target.value })} /></label>
         </div>
@@ -261,7 +315,7 @@ export function AbaLoja({ rascunho, mudar, imagem }: { rascunho: DadosLoja; muda
   const mudarL = (campos: Partial<DadosLoja["loja"]>) => mudar((d) => ({ ...d, loja: { ...d.loja, ...campos } }));
   const mudarC = (campos: Partial<DadosLoja["catalogo"]>) => mudar((d) => ({ ...d, catalogo: { ...d.catalogo, ...campos } }));
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       <Cartao titulo="Dados da loja">
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="text-sm font-medium">Nome da loja<input className={campo} value={l.negocio} maxLength={80} onChange={(e) => mudarL({ negocio: e.target.value })} /></label>
