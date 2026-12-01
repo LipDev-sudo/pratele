@@ -8,9 +8,16 @@
   /* Toque: o botão afunda de leve. */
   .apertar { transition: transform .12s var(--ef-ease); }
   .apertar:active { transform: scale(.97); }
-}
 
-/* Pincelada de esmalte: usada só na saída da abertura 2D. */
-:root {
-  --pincel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035 0.5' numOctaves='3' seed='7'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='34' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3ClinearGradient id='g'%3E%3Cstop offset='0.40' stop-color='%23fff'/%3E%3Cstop offset='0.60' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Crect x='-30' y='-30' width='360' height='160' fill='url(%23g)' filter='url(%23f)'/%3E%3C/svg%3E");
+  /* Peças: com o mouse em cima, a foto chega mais perto, como quem pega a peça para olhar. */
+  @media (hover: hover) {
+    .peca-foto { transition: transform .7s var(--ef-ease); }
+    .peca:hover .peca-foto, .peca:focus-within .peca-foto { transform: scale(1.04); }
+  }
+
+  /* Peças: sobem de leve ao entrar na tela durante a rolagem (onde o navegador suporta). */
+  @supports (animation-timeline: view()) {
+    .peca { animation: ef-peca linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    @keyframes ef-peca { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  }
 }
