@@ -1,11 +1,7 @@
 import { useLoja } from './dados/LojaContext';
-import { Abertura } from './efeitos/Abertura';
-import { Abertura3D } from './efeitos/Abertura3D';
-
-// A cena 3D (e o Three.js) só é baixada quando a abertura vai aparecer.
-const carregarVitrine = () => import('./efeitos/cenaVitrine');
+import { avisarPronto } from './efeitos/abertura';
 import { Eye, EyeOff } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { loja } from '../loja';
 import { CatalogFooter } from './components/CatalogFooter';
 import { CatalogHeader } from './components/CatalogHeader';
@@ -17,20 +13,20 @@ import { WhatsAppFloating } from './components/WhatsAppFloating';
 import './efeitos/efeitos';
 
 export default function App() {
-  const { dados } = useLoja();
+  const { dados, modo } = useLoja();
   const [query, setQuery] = useState('');
-  const [marcadores, setMarcadores] = useState(loja.demonstracao);
+  // As marcações começam desligadas: a demonstração abre limpa, como ficaria para o cliente.
+  const [marcadores, setMarcadores] = useState(false);
+  // A abertura espera os dados da loja e a foto principal da vitrine.
+  const avisou = useRef(false);
+  useEffect(() => {
+    if (modo === 'carregando' || avisou.current) return;
+    avisou.current = true;
+    avisarPronto(dados.loja.negocio, dados.vitrine.imagens[0]?.src);
+  }, [modo, dados]);
   return (
     <MarcadoresContext.Provider value={marcadores}>
       <div className="min-h-screen bg-[var(--fundo)] text-[var(--texto)]">
-        <Abertura3D
-          carregar={carregarVitrine}
-          opcoes={{ cor: dados.loja.cor, fotos: dados.produtos.map((p) => p.image).filter(Boolean) }}
-          titulo={dados.loja.negocio}
-          subtitulo={dados.vitrine.chamada}
-          logo={dados.loja.logo}
-          reserva={<Abertura nome={dados.loja.negocio} chamada={dados.vitrine.chamada} logo={dados.loja.logo} />}
-        />
         <a className="skip-link" href="#catalogo">Ir para o catálogo</a>
         <CatalogHeader query={query} onQueryChange={setQuery} />
         <main>

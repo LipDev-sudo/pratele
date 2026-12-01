@@ -35,9 +35,9 @@ export function ProductCatalog({ query, onQueryChange }: ProductCatalogProps) {
           <Marcado rotulo="Seus produtos e preços aqui" className="block">
             <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {filteredProducts.map((product) => (
-                <article key={product.id} className="flex min-w-0 flex-col">
+                <article key={product.id} className="peca flex min-w-0 flex-col">
                   <div className="relative overflow-hidden rounded-2xl border border-[var(--linha)] bg-[var(--superficie)]">
-                    <img src={product.image} alt={product.name} width="960" height="960" loading="lazy" className={`aspect-square w-full object-cover ${situacaoDe(product) === 'esgotado' ? 'opacity-50' : ''}`} />
+                    <img src={product.image} alt={product.name} width="960" height="960" loading="lazy" className={`peca-foto aspect-square w-full object-cover ${situacaoDe(product) === 'esgotado' ? 'opacity-50' : ''}`} />
                     {situacaoDe(product) !== 'disponivel' ? (
                       <span className="absolute left-3 top-3 rounded-full border border-[var(--linha-forte)] bg-[var(--fundo)]/90 px-3 py-1 text-xs font-medium text-[var(--texto)]">
                         {situacaoDe(product) === 'esgotado' ? 'Esgotado' : 'Sob encomenda'}

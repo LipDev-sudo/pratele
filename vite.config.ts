@@ -5,12 +5,14 @@ import { loja } from './src/loja';
 
 const html = (texto: string) => texto.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-/** Preenche título, descrição, cor e imagem de compartilhamento do index.html a partir de src/loja.ts. */
+/** Preenche título, descrição, cor, abertura e imagem de compartilhamento do index.html a partir de src/loja.ts. */
 function dadosDaLoja(): Plugin {
   const valores: Record<string, string> = {
     SEO_TITULO: html(loja.seo.titulo),
     SEO_DESCRICAO: html(loja.seo.descricao),
     MARCA: html(loja.negocio),
+    CHAMADA: html(loja.hero.chamada),
+    ABERTURA_LOGO: loja.logo ? `        <img class="ab-logo" src="${html(loja.logo)}" alt="" />` : '',
     COR: html(loja.cor),
     URL: html(loja.url),
     OG_IMAGEM: loja.seo.imagem
