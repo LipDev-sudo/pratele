@@ -1,10 +1,12 @@
 import { ExternalLink } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { loja } from '../../loja';
 import { BrandMark } from './BrandMark';
 import { Marcado } from './Marcado';
 import { SeloAchse } from './SeloAchse';
 
-export function CatalogFooter() {
+/** `extra`: link a mais na lista do rodapé (na demonstração, o botão de marcações no celular). */
+export function CatalogFooter({ extra }: { extra?: ReactNode }) {
   return (
     <footer className="border-t border-[var(--linha)] bg-[var(--fundo)]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -17,6 +19,7 @@ export function CatalogFooter() {
             {loja.rodape.links.map((link) => <a key={link.href} className="footer-link" href={link.href} target="_blank" rel="noreferrer">{link.rotulo} <ExternalLink aria-hidden="true" className="size-3.5" strokeWidth={1.5} /></a>)}
             {loja.demonstracao ? <a className="footer-link" href="/admin">Ver o painel da loja</a> : null}
             <a className="footer-link" href="#inicio">Voltar ao início</a>
+            {extra}
           </nav>
         </div>
         <div className="flex flex-col items-start gap-4 pt-6 sm:flex-row sm:items-center sm:justify-between">

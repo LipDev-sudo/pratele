@@ -1,4 +1,5 @@
 import { MessageCircle, SearchX } from 'lucide-react';
+import { Indicador } from '../efeitos/Indicador';
 import { useState } from 'react';
 import { categoriasDe, filterProducts, formatPrice, generateWhatsAppLink } from '../data/catalog';
 import { useLoja } from '../dados/LojaContext';
@@ -25,7 +26,9 @@ export function ProductCatalog({ query, onQueryChange }: ProductCatalogProps) {
           </div>
           <p aria-live="polite" className="preco text-sm text-[var(--texto-3)]">{filteredProducts.length} {filteredProducts.length === 1 ? loja.catalogo.singular : loja.catalogo.plural}</p>
         </div>
-        <div className="my-8 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filtrar por categoria">
+        <div className="filtros relative isolate my-8 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filtrar por categoria">
+          {/* Fundo da categoria escolhida, deslizando entre elas. */}
+          <Indicador alvo='[aria-pressed="true"]' className="-z-10 rounded-lg bg-[var(--texto)]" />
           {categories.map((category) => {
             const selected = activeCategory === category;
             return <button key={category} type="button" aria-pressed={selected} onClick={() => setActiveCategory(category)} className={`filter-pill ${selected ? 'filter-pill-active' : ''}`}>{category}</button>;
@@ -33,11 +36,13 @@ export function ProductCatalog({ query, onQueryChange }: ProductCatalogProps) {
         </div>
         {filteredProducts.length > 0 ? (
           <Marcado rotulo="Seus produtos e preços aqui" className="block">
-            <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            <div key={activeCategory} className="lista-troca grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {filteredProducts.map((product) => (
                 <article key={product.id} className="peca flex min-w-0 flex-col">
                   <div className="relative overflow-hidden rounded-2xl border border-[var(--linha)] bg-[var(--superficie)]">
-                    <img src={product.image} alt={product.name} width="960" height="960" loading="lazy" className={`peca-foto aspect-square w-full object-cover ${situacaoDe(product) === 'esgotado' ? 'opacity-50' : ''}`} />
+                    <img src={product.image} alt={product.name} width="960" height="960" loading="lazy" data-carregando=""
+                      onLoad={(e) => e.currentTarget.removeAttribute('data-carregando')} onError={(e) => e.currentTarget.removeAttribute('data-carregando')}
+                      className={`peca-foto aspect-square w-full object-cover ${situacaoDe(product) === 'esgotado' ? 'opacity-50' : ''}`} />
                     {situacaoDe(product) !== 'disponivel' ? (
                       <span className="absolute left-3 top-3 rounded-full border border-[var(--linha-forte)] bg-[var(--fundo)]/90 px-3 py-1 text-xs font-medium text-[var(--texto)]">
                         {situacaoDe(product) === 'esgotado' ? 'Esgotado' : 'Sob encomenda'}

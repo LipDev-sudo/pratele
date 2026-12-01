@@ -23,12 +23,12 @@ export function HeroSection() {
         </div>
         <Marcado rotulo="Suas fotos aqui" posicao="dentro" className="block w-full">
           <div className="relative grid grid-cols-[1.15fr_.85fr] gap-3 sm:gap-4" aria-label={`Seleção do catálogo de ${dados.loja.negocio}`}>
-            <img src={principal.src} alt={principal.alt} className="aspect-[4/5] w-full rounded-2xl object-cover" width="960" height="960" />
+            <img src={principal.src} alt={principal.alt} className="hero-foto aspect-[4/5] w-full rounded-2xl object-cover" width="960" height="960" />
             <div className="grid content-end gap-3 sm:gap-4">
-              <img src={secundaria.src} alt={secundaria.alt} className="aspect-square w-full rounded-2xl object-cover" width="960" height="960" />
-              <div className="rounded-2xl border border-[var(--linha)] bg-[var(--superficie)] p-5">
+              <img src={secundaria.src} alt={secundaria.alt} className="hero-foto hero-foto-2 aspect-square w-full rounded-2xl object-cover" width="960" height="960" />
+              <div className="hero-foto hero-foto-3 rounded-2xl border border-[var(--linha)] bg-[var(--superficie)] p-4 sm:p-5">
                 <p className="flex items-center gap-2 text-sm text-[var(--texto-2)]"><span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--cor-marca)]" />{v.destaque.titulo}</p>
-                <p className="mt-2 text-lg font-medium leading-snug text-[var(--texto)]">{v.destaque.texto}</p>
+                <p className="mt-2 text-base font-medium leading-snug text-[var(--texto)] sm:text-lg">{v.destaque.texto}</p>
               </div>
             </div>
           </div>
