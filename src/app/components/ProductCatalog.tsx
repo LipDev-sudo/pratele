@@ -37,14 +37,14 @@ export function ProductCatalog({ query, onQueryChange }: ProductCatalogProps) {
         {filteredProducts.length > 0 ? (
           <Marcado rotulo="Seus produtos e preços aqui" className="block">
             <div key={activeCategory} className="lista-troca grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredProducts.map((product) => (
+              {filteredProducts.map((product, n) => (
                 <article key={product.id} className="peca flex min-w-0 flex-col">
-                  <div className="relative overflow-hidden rounded-2xl border border-[var(--linha)] bg-[var(--superficie)]">
+                  <div className="polaroide relative overflow-hidden">
                     <img src={product.image} alt={product.name} width="960" height="960" loading="lazy" data-carregando=""
                       onLoad={(e) => e.currentTarget.removeAttribute('data-carregando')} onError={(e) => e.currentTarget.removeAttribute('data-carregando')}
                       className={`peca-foto aspect-square w-full object-cover ${situacaoDe(product) === 'esgotado' ? 'opacity-50' : ''}`} />
                     {situacaoDe(product) !== 'disponivel' ? (
-                      <span className="absolute left-3 top-3 rounded-full border border-[var(--linha-forte)] bg-[var(--fundo)]/90 px-3 py-1 text-xs font-medium text-[var(--texto)]">
+                      <span className="etiqueta absolute left-5 top-5 border border-[var(--linha-forte)] bg-[var(--superficie)] px-3 py-1 text-[var(--texto)]">
                         {situacaoDe(product) === 'esgotado' ? 'Esgotado' : 'Sob encomenda'}
                       </span>
                     ) : null}
@@ -52,18 +52,18 @@ export function ProductCatalog({ query, onQueryChange }: ProductCatalogProps) {
                   <div className="flex flex-1 flex-col pt-5">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <p className="text-sm text-[var(--texto-3)]">{product.category}</p>
-                        <h3 className="mt-1 text-lg font-medium text-[var(--texto)]">{product.name}</h3>
+                        <p className="etiqueta text-[var(--argila)]">N.º {String(n + 1).padStart(3, '0')} · {product.category}</p>
+                        <h3 className="titulo-cartaz mt-1 text-2xl text-[var(--texto)]">{product.name}</h3>
                       </div>
                       <p className="shrink-0 text-right text-xs text-[var(--texto-3)]">a partir de<strong className="preco mt-1 block text-base font-medium text-[var(--texto)]">{formatPrice(product.price)}</strong></p>
                     </div>
                     <p className="mt-3 min-h-12 text-sm leading-6 text-[var(--texto-2)]">{product.description}</p>
                     <dl className="mb-4 mt-4 grid grid-cols-2 gap-4 border-y border-[var(--linha)] py-3 text-sm">
-                      <div><dt className="text-xs text-[var(--texto-3)]">{loja.catalogo.rotuloAtributo}</dt><dd className="mt-1 text-[var(--texto-2)]">{product.material}</dd></div>
-                      <div><dt className="text-xs text-[var(--texto-3)]">{loja.catalogo.rotuloPrazo}</dt><dd className="mt-1 text-[var(--texto-2)]">{product.leadTime}</dd></div>
+                      <div><dt className="etiqueta text-[var(--texto-3)]">{loja.catalogo.rotuloAtributo}</dt><dd className="mt-1 text-[var(--texto-2)]">{product.material}</dd></div>
+                      <div><dt className="etiqueta text-[var(--texto-3)]">{loja.catalogo.rotuloPrazo}</dt><dd className="mt-1 text-[var(--texto-2)]">{product.leadTime}</dd></div>
                     </dl>
-                    <a href={generateWhatsAppLink(product, dados)} target="_blank" rel="noreferrer" className="apertar foco mt-auto inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--linha-forte)] bg-[var(--elevado)] px-4 text-sm font-medium text-[var(--texto)] transition-colors hover:bg-[#262a31]">
-                      <MessageCircle aria-hidden="true" className="size-4 text-[var(--texto-2)]" strokeWidth={1.5} />{situacaoDe(product) === 'esgotado' ? 'Avise-me quando voltar' : situacaoDe(product) === 'encomenda' ? 'Encomendar esta peça' : 'Consultar esta peça'}
+                    <a href={generateWhatsAppLink(product, dados)} target="_blank" rel="noreferrer" className="apertar foco mt-auto inline-flex min-h-11 w-full items-center justify-center gap-2 border border-[var(--texto)] bg-transparent px-4 text-sm font-medium text-[var(--texto)] transition-colors hover:bg-[var(--texto)] hover:text-[var(--fundo)]">
+                      <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.5} />{situacaoDe(product) === 'esgotado' ? 'Avise-me quando voltar' : situacaoDe(product) === 'encomenda' ? 'Encomendar esta peça' : 'Consultar esta peça'}
                     </a>
                   </div>
                 </article>

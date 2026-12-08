@@ -1,20 +1,23 @@
-/* Identidade Achse: neutros grafite, vermelho só em ação principal e seleção.
-   A cor da loja (--cor-marca) vem de src/loja.ts no build. */
+/* Identidade Pratele: ateliê e herbário. Papel com textura, tinta marrom-escura, argila e
+   esmalte. A cor da loja (--cor-marca, esmalte por padrão) vem de src/loja.ts no build. */
 :root {
-  --cor-marca: #A3132A;
+  --cor-marca: #2F5D62;
   --cor-marca-hover: color-mix(in srgb, var(--cor-marca) 78%, black);
-  --fundo: #090A0C;
-  --fundo-2: #101216;
-  --superficie: #17191E;
-  --elevado: #1D2026;
-  --linha: rgb(242 243 245 / .08);
-  --linha-forte: rgb(242 243 245 / .14);
-  --texto: #F2F3F5;
-  --texto-2: #A7ABB4;
-  --texto-3: #8A8F99;
+  --fundo: #EEE8DD;
+  --fundo-2: #E6DED0;
+  --superficie: #F7F3EC;
+  --elevado: #E9E1D4;
+  --linha: rgb(42 36 32 / .12);
+  --linha-forte: rgb(42 36 32 / .24);
+  --texto: #2A2420;
+  --texto-2: #5E524A;
+  --texto-3: #6A5D53;
+  --argila: #7A4E32;
   --whatsapp: #1F7A4D;
+  --fonte-titulo: "Gloock", Georgia, "Times New Roman", serif;
+  --fonte-etiqueta: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --ease: cubic-bezier(.22, 1, .36, 1);
-  color-scheme: dark;
+  color-scheme: light;
   font-family: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -23,7 +26,8 @@
 @layer base {
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; min-width: 320px; background: var(--fundo); color: var(--texto); }
+  /* Papel: pontilhado bem leve, como fibra de papel de algodão. */
+  body { margin: 0; min-width: 320px; background: var(--fundo); color: var(--texto); background-image: radial-gradient(rgb(42 36 32 / .045) 1px, transparent 1px); background-size: 4px 4px; }
   button, input { font: inherit; }
   a { color: inherit; }
   ::selection { background: var(--cor-marca); color: #fff; }
@@ -40,9 +44,14 @@
   .primary-action:active { transform: scale(.98); }
   .primary-action:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
   .secondary-action { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--linha-forte); border-radius: 10px; background: var(--elevado); padding: 0 20px; color: var(--texto); font-size: 15px; font-weight: 500; text-decoration: none; transition: background-color 150ms var(--ease); }
-  .secondary-action:hover { background: #262a31; }
-  .section-kicker { color: var(--texto-3); font-size: 14px; font-weight: 500; }
-  .section-title { margin-top: 8px; font-size: clamp(32px, 4.4vw, 48px); font-weight: 500; letter-spacing: -.02em; line-height: 1.08; text-wrap: balance; }
+  .secondary-action:hover { background: var(--superficie); }
+  .section-kicker { color: var(--argila); font-family: var(--fonte-etiqueta); font-size: 13px; font-weight: 500; letter-spacing: .02em; }
+  .section-title { margin-top: 8px; font-family: var(--fonte-titulo); font-size: clamp(36px, 5vw, 56px); font-weight: 400; letter-spacing: -.01em; line-height: 1; text-wrap: balance; }
+  /* Etiqueta de museu: número da peça, material e prazo em letra de máquina. */
+  .etiqueta { font-family: var(--fonte-etiqueta); font-size: 12px; letter-spacing: .02em; }
+  .titulo-cartaz { font-family: var(--fonte-titulo); font-weight: 400; letter-spacing: -.01em; }
+  /* Polaroide: foto com moldura branca e sombra de papel colado. */
+  .polaroide { background: #fff; padding: 8px 8px 30px; box-shadow: 0 10px 26px rgb(42 36 32 / .16), 0 1px 2px rgb(42 36 32 / .12); }
   h1, h2, h3 { text-wrap: balance; }
   .filter-pill { min-height: 40px; flex: 0 0 auto; border: 1px solid var(--linha-forte); border-radius: 8px; background: transparent; padding: 0 16px; color: var(--texto-2); font-size: 14px; font-weight: 500; transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease); }
   .filter-pill:hover { color: var(--texto); background: var(--superficie); }
@@ -55,7 +64,7 @@
 
   /* Marcadores de personalização: só na demonstração, mostram onde entra cada item do cliente. */
   .marcado { position: relative; display: inline-block; }
-  .marcado-ativo { outline: 1px dashed rgb(242 243 245 / .5); outline-offset: 6px; border-radius: 6px; }
+  .marcado-ativo { outline: 1px dashed rgb(42 36 32 / .45); outline-offset: 6px; border-radius: 6px; }
   .marcador { position: absolute; left: -6px; top: -30px; z-index: 5; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; border-radius: 4px; background: var(--cor-marca); padding: 2px 8px; color: #fff; font-size: 12px; font-weight: 500; line-height: 20px; pointer-events: none; }
   .marcador-dentro { left: 12px; top: 12px; }
   .marcador-abaixo { top: calc(100% + 10px); }

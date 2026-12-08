@@ -1,1 +1,6 @@
-/* System fonts keep the demonstrative catalog fast and private by default. */
+/* Fontes da identidade Pratele, servidas pelo próprio site (a CSP não aceita fontes de fora).
+   Gloock (serifa de cartaz) nos títulos, IBM Plex Mono nas etiquetas das peças, Inter no texto. */
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource/gloock/400.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
