@@ -48,7 +48,7 @@ export const loja: ConfigLoja = {
   demonstracao: true,
   negocio: 'Sua Loja',
   whatsapp: '',
-  cor: '#A3132A',
+  cor: '#2F5D62',
   selo: true,
   url: 'https://catalogo-achse.pages.dev/',
   seo: {

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="%SEO_DESCRICAO%" />
-        <meta name="theme-color" content="#090A0C" />
+        <meta name="theme-color" content="#EEE8DD" />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
@@ -22,19 +22,19 @@
     <style>:root:root { --cor-marca: %COR%; }</style>
     <style>
       /* Abertura única: aparece no primeiro quadro e fica enquanto a página carrega. */
-      .abertura { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; background: var(--fundo, #0b0c0e); color: var(--texto, #f2f3f5); cursor: pointer; font-family: Inter, system-ui, sans-serif; }
+      .abertura { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; background: #eee8dd; color: #2a2420; cursor: pointer; font-family: "Inter Variable", Inter, system-ui, sans-serif; }
       .abertura.ativa { display: grid; }
       .ab-centro { display: grid; justify-items: center; text-align: center; padding: 24px; }
-      .ab-chamada { margin: 12px 0 0; font-size: 14px; color: #a1a6b0; opacity: 0; animation: ab-subir .7s cubic-bezier(.22, 1, .36, 1) 1.05s forwards; }
-      .ab-nome { margin: 6px 0 0; font-size: clamp(32px, 6vw, 56px); font-weight: 500; letter-spacing: -.03em; line-height: 1.05; }
+      .ab-chamada { margin: 12px 0 0; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; color: #7a4e32; opacity: 0; animation: ab-subir .7s cubic-bezier(.22, 1, .36, 1) 1.05s forwards; }
+      .ab-nome { margin: 6px 0 0; font-family: "Gloock", Georgia, serif; font-size: clamp(36px, 7vw, 64px); font-weight: 400; letter-spacing: -.01em; line-height: 1; }
       .ab-nome > span { display: inline-block; opacity: 0; transform: translateY(.5em); filter: blur(8px); animation: ab-letra .7s cubic-bezier(.22, 1, .36, 1) forwards; }
       .ab-logo { margin-top: 12px; max-height: 44px; max-width: 160px; object-fit: contain; opacity: 0; animation: ab-subir .7s cubic-bezier(.22, 1, .36, 1) .95s forwards; }
       @keyframes ab-letra { to { opacity: 1; transform: none; filter: none; } }
       @keyframes ab-subir { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
       .ab-torno { width: min(260px, 60vw); height: auto; overflow: visible; }
-      .ab-torno .mesa { fill: #15171b; stroke: #2c3038; stroke-width: 1.5; opacity: 0; animation: ab-subir .5s ease-out forwards; }
+      .ab-torno .mesa { fill: #e6ded0; stroke: #c9bda9; stroke-width: 1.5; opacity: 0; animation: ab-subir .5s ease-out forwards; }
       /* Enquanto a página carrega, o torno gira e as marcas dos dedos correm no barro. */
-      .ab-torno .mesa-giro { fill: none; stroke: #6b7079; stroke-width: 1.5; stroke-dasharray: 6 8; opacity: .8; animation: ab-giro 1.2s linear infinite; }
+      .ab-torno .mesa-giro { fill: none; stroke: #8a7a6a; stroke-width: 1.5; stroke-dasharray: 6 8; opacity: .8; animation: ab-giro 1.2s linear infinite; }
       .ab-torno .subida { transform: translateY(92px); animation: ab-moldar 1.2s cubic-bezier(.45, 0, .2, 1) .25s forwards; }
       .ab-torno .barro { fill: #b98a63; }
       .ab-torno .esmalte { fill: var(--cor-marca, #a3132a); }

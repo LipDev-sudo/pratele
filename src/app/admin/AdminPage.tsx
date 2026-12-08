@@ -62,7 +62,7 @@ function Entrada({ aoEntrar }: { aoEntrar: (senha: string) => void }) {
             className="mt-1.5 min-h-11 w-full rounded-xl border border-border bg-background px-3 outline-none focus:border-foreground/40"
           />
         </label>
-        {erro && <p role="alert" className="mt-3 text-sm text-[#f08a8d]">{erro}</p>}
+        {erro && <p role="alert" className="mt-3 text-sm text-[#B42318]">{erro}</p>}
         <button
           type="submit"
           disabled={enviando}
@@ -144,7 +144,7 @@ function Editor({ senha, aoSair }: { senha: string; aoSair: () => void }) {
           </div>
         </div>
         {modo !== "servidor" && (
-          <p className="border-t border-border px-4 py-2 text-center text-xs text-[#e0a458]">
+          <p className="border-t border-border px-4 py-2 text-center text-xs text-[#8A5110]">
             Demonstração: as alterações valem só neste navegador.
           </p>
         )}
@@ -170,7 +170,7 @@ function Editor({ senha, aoSair }: { senha: string; aoSair: () => void }) {
 
       <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
         {mensagem?.tipo === "erro" && (
-          <p role="alert" className="mb-4 rounded-xl border border-[#e5484d]/40 bg-[#e5484d]/10 px-4 py-3 text-sm text-[#f08a8d]">
+          <p role="alert" className="mb-4 rounded-xl border border-[#B42318]/40 bg-[#B42318]/10 px-4 py-3 text-sm text-[#B42318]">
             {mensagem.texto}
           </p>
         )}
@@ -182,7 +182,7 @@ function Editor({ senha, aoSair }: { senha: string; aoSair: () => void }) {
         </div>
       </main>
       {mensagem?.tipo === "ok" && (
-        <p role="status" className={`aviso-flutua fixed left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-[#4cc38a]/40 bg-card px-4 py-2.5 text-sm text-[#4cc38a] shadow-lg ${sujo ? "bottom-24" : "bottom-6"}`}>
+        <p role="status" className={`aviso-flutua fixed left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-[#2A6E41]/40 bg-card px-4 py-2.5 text-sm text-[#2A6E41] shadow-lg ${sujo ? "bottom-24" : "bottom-6"}`}>
           <Check className="h-4 w-4" aria-hidden="true" />
           {mensagem.texto}
         </p>
@@ -191,7 +191,7 @@ function Editor({ senha, aoSair }: { senha: string; aoSair: () => void }) {
       {sujo && (
         <div className="aviso-sobe fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            <p className="text-sm text-muted-foreground"><span className="mr-2 inline-block h-2 w-2 rounded-full bg-[#e0a458]" aria-hidden="true" />Ainda não publicado</p>
+            <p className="text-sm text-muted-foreground"><span className="mr-2 inline-block h-2 w-2 rounded-full bg-[#8A5110]" aria-hidden="true" />Ainda não publicado</p>
             <div className="flex gap-2">
               <button type="button" onClick={() => setRascunho(dados)} className="min-h-11 rounded-xl border border-border px-4 text-sm hover:bg-secondary">
                 Descartar

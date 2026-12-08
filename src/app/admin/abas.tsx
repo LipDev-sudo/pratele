@@ -138,7 +138,7 @@ function EditorProduto({ produto, dados, aoSalvar, aoFechar, aoExcluir, aoDuplic
         <>
           <div className="flex gap-2">
             {produto.name && (
-              <button type="button" aria-label="Excluir produto" className={`${botao} text-[#f08a8d]`} onClick={() => window.confirm(`Excluir “${produto.name}” do catálogo?`) && aoExcluir()}>
+              <button type="button" aria-label="Excluir produto" className={`${botao} text-[#B42318]`} onClick={() => window.confirm(`Excluir “${produto.name}” do catálogo?`) && aoExcluir()}>
                 <Trash2 className="h-4 w-4" aria-hidden="true" /><span className="hidden sm:inline">Excluir</span>
               </button>
             )}
@@ -167,15 +167,15 @@ function EditorProduto({ produto, dados, aoSalvar, aoFechar, aoExcluir, aoDuplic
         <label className="text-sm font-medium">{dados.catalogo.rotuloPrazo}<input className={campo} placeholder="Ex.: Pronto em até 7 dias" value={p.leadTime} maxLength={60} onChange={(e) => setP({ ...p, leadTime: e.target.value })} /></label>
         <CampoFoto rotulo="Foto" valor={p.image} aoMudar={(image) => setP({ ...p, image })} imagem={imagem} />
       </div>
-      {erro && <p role="alert" className="mt-4 text-sm text-[#f08a8d]">{erro}</p>}
+      {erro && <p role="alert" className="mt-4 text-sm text-[#B42318]">{erro}</p>}
     </Folha>
   );
 }
 
 // Cor da situação no seletor da lista: dá para bater o olho e ver o que está esgotado.
 const COR_SITUACAO: Record<Situacao, string> = {
-  disponivel: "text-[#4cc38a]",
-  encomenda: "text-[#e0a458]",
+  disponivel: "text-[#2A6E41]",
+  encomenda: "text-[#8A5110]",
   esgotado: "text-muted-foreground",
 };
 
